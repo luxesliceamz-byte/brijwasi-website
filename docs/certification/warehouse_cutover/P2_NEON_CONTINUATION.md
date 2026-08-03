@@ -1,27 +1,26 @@
 # Enterprise Production Certification — Pointer
 
-**Product:** `pandeygpravin-jpg/Brijwasi-Website` · `cursor/warehouse-p2-neon-aaba` @ `2ad9091`
+**Product:** `pandeygpravin-jpg/Brijwasi-Website` · `cursor/warehouse-p2-neon-aaba` @ *(see latest push)*
 
-## Brand scope (2 brands only)
+## Brand Certification Report
 
-Certify only **authorized + Amazon-connected + Ads-authorized**:
+Active connected brands only:
 
-| Include | Skip |
+| Include | Skip classification |
 |---|---|
-| #8 Luxeslice | #6 V#6 — `ads_not_authorized` / ads OFF |
-| #9 GABANI SAGAR HARESHBHAI | |
+| #8 Luxeslice | |
+| #9 GABANI SAGAR HARESHBHAI (Sagar) | |
+| | #6 V#6 → **Skipped (Authorization Missing)** |
 
-Helper: product `app/includes/cert_brands.php`
+Each brand report includes: Amazon Connection, SP-API Auth, Ads Auth, last Orders/Finance/Ads/Inventory/Business Reports sync, Warehouse Status, Worker Health, Data Freshness, Sales/Finance/Ads/Inventory/Settlement differences, Reconciliation, Accuracy %, Health Score, PASS/WARN/FAIL.
 
-## Ran
-- Product tests `warehouse_p2_migration_test.php` → **80 passed**
-- Live public cert (pre-deploy) → NO-GO brand_count=3 (still old code counting V#6)
-- After Deploy HEAD + `php api/certification_live.php` expect brand_count=2 and V#6 in `skipped_inactive`
+**Skipped brands never fail production certification.**
 
-## Shipped
-- `cert_brands.php` filter wired into live cert, live_brand_cert, cutover cert, Production Command Center
-- Production Command Center + Enterprise Monitoring Center
-- Full cert package in product `docs/certification/enterprise_prod/`
+## Surfaces
+- UI: `/app/brand_certification_report.php`
+- CLI: `php scripts/brand_certification_report.php`
+- API: `api/brand_certification_report.php`
+- Docs: `docs/certification/enterprise_prod/13_BRAND_CERTIFICATION_REPORT.md`
 
 ## Cutover
 `USE_PG_WAREHOUSE=OFF` — enable only after GO + human approval.
