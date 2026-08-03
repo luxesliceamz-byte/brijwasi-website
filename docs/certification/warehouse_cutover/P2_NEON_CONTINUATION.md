@@ -1,26 +1,16 @@
-# Enterprise Production Certification — Pointer
+# FINAL LIVE PRODUCTION EXECUTION — Pointer
 
-**Product:** `pandeygpravin-jpg/Brijwasi-Website` · `cursor/warehouse-p2-neon-aaba` @ *(see latest push)*
+**Product:** `pandeygpravin-jpg/Brijwasi-Website` · `main` / `cursor/warehouse-p2-neon-aaba` @ see tip below  
+**Decision: NO-GO** · `USE_PG_WAREHOUSE=OFF`
 
-## Brand Certification Report
+## Report
+Product file: `docs/certification/enterprise_prod/FINAL_PRODUCTION_REPORT.md`
 
-Active connected brands only:
+## Brands
+- Certify: #8 Luxeslice, #9 GABANI SAGAR HARESHBHAI
+- Skip: #6 V#6 → Skipped (Authorization Missing) — never fails production
 
-| Include | Skip classification |
-|---|---|
-| #8 Luxeslice | |
-| #9 GABANI SAGAR HARESHBHAI (Sagar) | |
-| | #6 V#6 → **Skipped (Authorization Missing)** |
+## Blocker
+cPanel **Deploy HEAD** not applied after `main` push. Agent cannot reach production MySQL; Neon warehouse facts empty. Full sync/ETL/₹0.01 dual-run must run on cPanel after deploy.
 
-Each brand report includes: Amazon Connection, SP-API Auth, Ads Auth, last Orders/Finance/Ads/Inventory/Business Reports sync, Warehouse Status, Worker Health, Data Freshness, Sales/Finance/Ads/Inventory/Settlement differences, Reconciliation, Accuracy %, Health Score, PASS/WARN/FAIL.
-
-**Skipped brands never fail production certification.**
-
-## Surfaces
-- UI: `/app/brand_certification_report.php`
-- CLI: `php scripts/brand_certification_report.php`
-- API: `api/brand_certification_report.php`
-- Docs: `docs/certification/enterprise_prod/13_BRAND_CERTIFICATION_REPORT.md`
-
-## Cutover
-`USE_PG_WAREHOUSE=OFF` — enable only after GO + human approval.
+## Do not enable PG warehouse until Final Report = PASS + manual approval.
