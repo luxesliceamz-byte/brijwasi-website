@@ -1,21 +1,17 @@
-# P2 Neon Continuation — Product Branch Pointer
+# Enterprise Production Certification — Pointer
 
-**Product repo:** `pandeygpravin-jpg/Brijwasi-Website`  
-**Branch:** `cursor/warehouse-p2-neon-aaba`  
-**Tip:** `c387eac` — feat(cert): entity-grid engine migration + Enterprise Monitoring Center
+**Product:** `pandeygpravin-jpg/Brijwasi-Website` · `cursor/warehouse-p2-neon-aaba` @ `b86f85a`
 
-## Status
+## Ran
+- `php scripts/enterprise_prod_cert.php` → NO-GO
+- `php scripts/warehouse_cutover_cert.php` → NO-GO (MySQL closed on agent; soft-fail)
+- Live public cert `brijwasiretail.online/api/cert_live_status.json` → NO-GO (1 fail: V#6 advertising worker stale)
+- Browser smoke: 27/31 HTTP alive; new Command Center/Monitoring URLs 404 until Deploy HEAD
 
-- Remaining MySQL KPI reads (static inventory): **0** (A/B/C unmigrated=0, partial=0)
-- Enterprise Monitoring Center: `/app/enterprise_monitoring.php`
-- Cert package: `docs/certification/enterprise_prod/`
-- **Decision: NO-GO** until production dual-run Δ ≤ ₹0.01 + Playwright/export/security + human approval
-- `USE_PG_WAREHOUSE=OFF`, `WAREHOUSE_ENFORCE=OFF`
+## Shipped
+- Production Command Center `/app/production_command_center.php`
+- Enterprise Monitoring Center
+- `scripts/live_brand_cert.php`, `scripts/browser_qa_smoke.php`
 
-## Production operators
-
-```bash
-php scripts/enterprise_prod_cert.php
-php scripts/warehouse_cutover_cert.php
-# UI: /app/enterprise_monitoring.php
-```
+## Cutover
+`USE_PG_WAREHOUSE=OFF` — enable only after GO + human approval.
