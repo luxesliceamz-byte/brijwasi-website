@@ -14,3 +14,8 @@ Pending multi-line Amazon orders were stored with `total_revenue=0`. Re-sync onl
 
 ## Deploy
 cPanel → **Deploy HEAD** from product `main`, then wait for OrderSync (or trigger sync) and re-check Sagar Today/Yesterday vs Seller Central.
+
+## Follow-up
+- Orders page day counts now use DISTINCT order_id
+- Zero-rev repair limit raised to 100/run
+- Product main tip: see `git -C Brijwasi-Website rev-parse --short HEAD`
